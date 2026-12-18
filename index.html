@@ -873,6 +873,125 @@
   .tour-saltar{background:none;border:0;color:var(--muted);font-weight:800;font-size:.85rem;padding:6px;cursor:pointer}
   @media (prefers-reduced-motion:reduce){ .guia-mascota,.tour-globo{animation:none} .tour-luz,.tour-globo{transition:none} }
 </style>
+<style>
+  /* ================= Pulido profesional: medidas y detalles ================= */
+  :root{
+    --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;
+    --r1:10px;--r2:14px;--r3:20px;
+    --linea:#eedbe3;--linea-2:#e5cdd7;
+    --s1:0 1px 2px rgba(43,20,32,.06),0 1px 3px rgba(43,20,32,.06);
+    --s2:0 2px 4px rgba(43,20,32,.06),0 8px 24px rgba(43,20,32,.08);
+    --s3:0 4px 8px rgba(43,20,32,.08),0 16px 40px rgba(43,20,32,.14);
+  }
+  body{letter-spacing:0}
+  /* Botones: sentence case, alto fijo, borde inferior sutil solo en el principal */
+  .btn{height:48px;padding:0 var(--e5);border-radius:var(--r2);font-weight:800;letter-spacing:0;text-transform:none;font-size:.95rem}
+  .btn-main{text-transform:none}
+  .btn-main,.btn-turq{box-shadow:0 3px 0 var(--turq-deep)}
+  .btn-main:active,.btn-turq:active{transform:translateY(2px)!important;box-shadow:0 1px 0 var(--turq-deep)}
+  .btn-soft{border:1.5px solid var(--linea-2);box-shadow:none;background:#fff}
+  .btn-soft:active{transform:translateY(1px)!important;box-shadow:none}
+  .btn-danger{box-shadow:0 3px 0 #9b1c1c}
+  /* Campos */
+  .inp{background:#fff;border:1.5px solid var(--linea-2);border-radius:var(--r2);min-height:52px}
+  .inp:focus-within{box-shadow:0 0 0 3px rgba(224,69,123,.16)}
+  .lf label{font-size:.72rem;letter-spacing:.8px;margin-bottom:var(--e2)}
+  .search{border:1.5px solid var(--linea);box-shadow:var(--s1);border-radius:var(--r2);height:52px}
+  .search:focus-within{box-shadow:0 0 0 3px rgba(224,69,123,.16);border-color:var(--turq)}
+  /* Gafetes: planos, sombra suave, misma rejilla de 8 px */
+  .card{border:1px solid var(--linea);box-shadow:var(--s1);border-radius:var(--r3)}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--s2)}
+  .card:active{transform:none;box-shadow:var(--s1)}
+  .band{background:linear-gradient(160deg,var(--turq),var(--turq-deep))}
+  .band::after{border-width:1.5px;border-color:rgba(255,255,255,.7);width:28px;height:6px;margin-left:-14px;top:10px}
+  .card .num{font-weight:800;letter-spacing:.2px}
+  .card .photo{border:4px solid #fff;box-shadow:0 2px 6px rgba(43,20,32,.12)}
+  .card-body{gap:var(--e2)!important}
+  .card h3{font-size:1.02rem;line-height:1.25}
+  .plate{border-width:1.5px;padding:2px 10px}
+  .st{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;line-height:1.2}
+  .card-actions{border-top:1px solid var(--linea)}
+  .card-actions button+button{border-left:1px solid var(--linea)}
+  .card-actions button{height:44px;font-weight:700}
+  /* Encabezado: botones de icono uniformes (36 px) */
+  .install-chip,.guia-chip,.adm-chip,.user{height:36px;border-radius:var(--r1);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);box-shadow:none!important;font-size:.82rem;font-weight:700}
+  .install-chip,.guia-chip,.adm-chip{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);padding:0 var(--e3);color:#fff}
+  .guia-chip{position:relative;min-width:36px;padding:0 10px}
+  .guia-chip .txt{display:none}
+  .guia-chip.on{background:rgba(255,255,255,.22)}
+  .guia-chip.on::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#7ee07a;box-shadow:0 0 0 2px var(--turq-deep)}
+  .adm-chip svg,.guia-chip svg,.install-chip svg{flex:none}
+  @media (max-width:520px){ .adm-chip span,.install-chip span{display:none} .adm-chip,.install-chip{width:36px;padding:0} }
+  .user{display:inline-flex;align-items:center;padding:0 4px 0 var(--e3);gap:var(--e2)}
+  .user button:last-child{height:28px;border-radius:8px;padding:0 10px}
+  @media (min-width:1000px){
+    .bar-right{gap:var(--e2)}
+    .install-chip,.adm-chip,.guia-chip{width:100%;justify-content:flex-start;height:40px;padding:0 var(--e3);background:transparent;border-color:transparent}
+    .install-chip:hover,.adm-chip:hover,.guia-chip:hover{background:rgba(255,255,255,.1)}
+    .guia-chip .txt{display:inline}
+    .guia-chip.on{background:transparent}
+    .guia-chip.on::after{top:50%;right:var(--e3);margin-top:-4px}
+    .user{height:44px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)}
+  }
+  /* Filtros */
+  .chip{height:34px;border-radius:var(--r1);font-weight:700}
+  .chip.on{box-shadow:var(--s1)}
+  @media (min-width:1000px){ .chip{height:40px} .chip.on{box-shadow:var(--s1)} }
+  /* Secciones del formulario */
+  .sec-n{width:28px;height:28px;font-size:.85rem;background:var(--foam);color:var(--turq-deep);box-shadow:none}
+  .ine-slot .ine-img{border:1.5px dashed var(--linea-2);border-radius:var(--r2)}
+  .avance-bar{height:10px}
+  .avance-bar i{box-shadow:none}
+  .avance span{font-size:.8rem;font-weight:800}
+  /* Botón flotante */
+  .fab{box-shadow:0 3px 0 var(--turq-deep),var(--s2);animation:none}
+  .fab:active{transform:translateY(2px);box-shadow:0 1px 0 var(--turq-deep),var(--s1)}
+  /* Avisos */
+  .toast{border:1px solid var(--linea);box-shadow:var(--s3);border-radius:var(--r2);padding:var(--e3) var(--e4);font-weight:700}
+  .toast.error{box-shadow:var(--s3)}
+  /* Pregunta de la guía */
+  .guia-mascota{width:80px;height:80px;margin:var(--e2) auto var(--e4);background:var(--foam);color:var(--turq);box-shadow:none;animation:none;font-size:0}
+  .guia-pregunta p{margin-bottom:var(--e5)}
+  .guia-pregunta .btn{margin-top:var(--e2)}
+  /* Recorrido */
+  .tour-luz{border-radius:var(--r2);box-shadow:0 0 0 2px var(--turq),0 0 0 9999px rgba(43,20,32,.55)}
+  .tour-globo{border:1px solid var(--linea);box-shadow:var(--s3);border-radius:var(--r3);padding:var(--e4) var(--e4) var(--e3)}
+  .tour-cab{gap:var(--e3);margin-bottom:var(--e2)}
+  .tour-cab .m{width:32px;height:32px;background:var(--foam);color:var(--turq);box-shadow:none}
+  .tour-cab b{flex:1;font-size:1rem}
+  .tour-cab .n{font-size:.75rem;font-weight:700;color:var(--muted)}
+  .tour-globo p{font-weight:600;font-size:.92rem}
+  .tour-pie{margin-top:var(--e4);gap:var(--e3)}
+  .tour-puntos i{width:6px;height:6px}
+  .tour-puntos i.on{width:16px}
+  .tour-pie .btn{height:40px;padding:0 var(--e4);font-size:.88rem}
+</style>
+<style>
+  /* ================= Estados vacíos ================= */
+  .empty-card{max-width:520px;margin:var(--e5,24px) auto 0;padding:var(--e6,32px) var(--e5,24px);background:#fff;border:1px solid var(--linea,#eedbe3);border-radius:var(--r3,20px);box-shadow:var(--s1)}
+  .empty-card h3{margin:0 0 var(--e1,4px)}
+  .empty-card p{margin:0}
+  .empty-card .btn{margin-top:var(--e5,24px)}
+  .empty-ico{width:56px;height:56px;margin:0 auto var(--e4,16px);border-radius:50%;background:var(--foam);color:var(--turq);display:grid;place-items:center}
+  .vacio{max-width:880px;margin:var(--e5,24px) auto 0;display:flex;flex-direction:column;gap:var(--e4,16px)}
+  .vacio-hero{background:#fff;border:1px solid var(--linea,#eedbe3);border-radius:var(--r3,20px);box-shadow:var(--s1);padding:var(--e6,32px) var(--e5,24px);text-align:center;position:relative;overflow:hidden}
+  .vacio-hero::before{content:'';position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(180deg,var(--foam),rgba(255,255,255,0));pointer-events:none}
+  .vacio-ilus{position:relative;width:220px;height:auto;display:block;margin:0 auto var(--e4,16px);animation:flota 5s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-6px)}}
+  .vacio-hero h3{position:relative;font-size:1.45rem;color:var(--ink);margin:0 0 var(--e2,8px)}
+  .vacio-hero p{position:relative;color:var(--muted);font-weight:600;max-width:420px;margin:0 auto;line-height:1.5}
+  .vacio-acc{position:relative;display:flex;gap:var(--e3,12px);justify-content:center;flex-wrap:wrap;margin-top:var(--e5,24px)}
+  .vacio-acc .btn{gap:var(--e2,8px)}
+  .vacio-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e3,12px)}
+  .vpaso{display:flex;gap:var(--e3,12px);align-items:flex-start;background:#fff;border:1px solid var(--linea,#eedbe3);border-radius:var(--r2,14px);padding:var(--e4,16px);text-align:left;animation:popIn .45s cubic-bezier(.2,1.4,.4,1) both}
+  .vpaso:nth-child(2){animation-delay:.08s}.vpaso:nth-child(3){animation-delay:.16s}
+  .vico{width:40px;height:40px;flex:none;border-radius:12px;background:var(--foam);color:var(--turq);display:grid;place-items:center}
+  .vpaso small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--turq)}
+  .vpaso b{display:block;color:var(--ink);font-size:.98rem;margin:2px 0}
+  .vpaso p{margin:0;color:var(--muted);font-size:.85rem;font-weight:600;line-height:1.4}
+  @media (max-width:760px){ .vacio-pasos{grid-template-columns:1fr} .vacio-acc .btn{width:100%} .vacio-hero{padding:var(--e5,24px) var(--e4,16px)} .vacio-ilus{width:190px} }
+  @media (prefers-reduced-motion:reduce){ .vacio-ilus,.vpaso{animation:none} }
+</style>
 
 </head>
 <body>
@@ -932,7 +1051,7 @@
           <img class="brand-logo" src="logo.png" alt="">
           <div><div>Padrón Sindical</div><small>Sindicato de Taxistas · Lázaro Cárdenas del Río</small></div>
         </div>
-        <div class="bar-right"><button class="install-chip" id="instTop" hidden onclick="instalarApp()" aria-label="Instalar app"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Instalar app</span></button><button class="guia-chip" id="guiaBtn" onclick="alternarGuia()" aria-pressed="false" title="Activar o desactivar la guía"><span aria-hidden="true">🧭</span><span class="txt">Guía</span><span class="sw" aria-hidden="true"></span></button><button class="adm-chip" id="admBtn" hidden onclick="abrirAdmin()" aria-label="Administrar">⚙<span> Administrar</span></button><div class="user"><span class="rol-chip" id="rolChip"></span><button class="who" id="who" onclick="abrirCuenta()" title="Mi cuenta"></button><button onclick="logout()">Salir</button></div></div>
+        <div class="bar-right"><button class="install-chip" id="instTop" hidden onclick="instalarApp()" aria-label="Instalar app"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Instalar app</span></button><button class="guia-chip" id="guiaBtn" onclick="alternarGuia()" aria-pressed="false" title="Activar o desactivar la guía"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="txt">Guía</span></button><button class="adm-chip" id="admBtn" hidden onclick="abrirAdmin()" aria-label="Administrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Administrar</span></button><div class="user"><span class="rol-chip" id="rolChip"></span><button class="who" id="who" onclick="abrirCuenta()" title="Mi cuenta"></button><button onclick="logout()">Salir</button></div></div>
       </div>
       <div class="hero">
         <div>
@@ -1174,7 +1293,7 @@
 <!-- ================= MI CUENTA ================= -->
 <div class="overlay" id="guiaOv">
   <div class="sheet guia-pregunta" role="dialog" aria-labelledby="guiaTit">
-    <div class="guia-mascota" aria-hidden="true">🚕</div>
+    <div class="guia-mascota" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></div>
     <h2 id="guiaTit">¿Te damos un recorrido?</h2>
     <p>En un minuto te mostramos cómo usar la app paso a paso. Puedes activar o desactivar la guía cuando quieras con el botón <b>Guía</b>.</p>
     <button class="btn btn-main" onclick="responderGuia(true)">Sí, guíame</button>
@@ -1215,7 +1334,7 @@
 <script>
 /* ================= CONFIGURACIÓN ================= */
 const CONFIG = {
-  API_URL: ''
+  API_URL: 'https://script.google.com/macros/s/AKfycbx6LS003CqCXUc_h7DN0KT_0xONVACLfysfzlhlIjCsU5uVcNRxrmHf4Sw13lSiYrwu/exec'
 };
 // Usuarios y contraseñas viven en Code.gs (no aquí).
 
@@ -1535,7 +1654,7 @@ function primeroVisible(sel) { return [...document.querySelectorAll(sel)].find(v
 function pintarGuiaBtn() { const b = $('guiaBtn'); if (!b) return; const on = guiaActiva(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
 function pasosInicio() {
   const P = [
-    ['.hero', '¡Hola! 👋', 'Este es tu panel. Aquí ves la fecha, tu rol y cuántos socios hay registrados.'],
+    ['.hero', 'Tu panel', 'Este es tu panel. Aquí ves la fecha, tu rol y cuántos socios hay registrados.'],
     ['.search', 'Busca al instante', 'Escribe un nombre, número de socio, concesión o CURP y la lista se filtra sola.'],
     ['#stats', 'Filtros rápidos', 'Ve de un toque quién tiene la INE por revisar, quién no tiene INE, foto o datos completos.'],
     ['.tools .btn-main, .fab', 'Registra un socio', 'Con este botón das de alta a un socio nuevo. ¡Empieza escaneando su INE!'],
@@ -1549,7 +1668,7 @@ function pasosInicio() {
 }
 function pasosForm() {
   const P = [
-    ['.ine-slots', 'Primero, la INE 📸', 'Toca Frente y luego Reverso. La app lee el nombre, CURP, nacimiento y clave de elector por ti.'],
+    ['.ine-slots', 'Primero, la INE', 'Toca Frente y luego Reverso. La app lee el nombre, CURP, nacimiento y clave de elector por ti.'],
     ['#formAvance', 'Tu avance', 'Esta barra se llena con cada dato. Cuando llegue a 10 de 10, el registro está completo.'],
     ['#f_numero', 'Revisa los datos', 'Confirma el número de socio, el nombre y el teléfono. Los campos con * son obligatorios.'],
     ['#saveBtn', '¡A guardar!', 'Cuando todo esté bien, toca Guardar. ¡Celebramos cada socio nuevo!']
@@ -1569,7 +1688,7 @@ function mostrarPaso() {
   if (!visible(p.el)) { GUIA.i++; return mostrarPaso(); }
   p.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const n = GUIA.pasos.length, ult = GUIA.i === n - 1;
-  $('tourGlobo').innerHTML = `<div class="tour-cab"><span class="m" aria-hidden="true">🚕</span><b>${esc(p.t)}</b></div><p>${esc(p.x)}</p>
+  $('tourGlobo').innerHTML = `<div class="tour-cab"><span class="m" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.2v1h6v-1c0-.4.2-.9.6-1.2A6 6 0 0 0 12 3z"/></svg></span><b>${esc(p.t)}</b><span class="n">${GUIA.i + 1} de ${GUIA.pasos.length}</span></div><p>${esc(p.x)}</p>
     <div class="tour-pie"><div class="tour-puntos">${GUIA.pasos.map((_, k) => `<i class="${k === GUIA.i ? 'on' : ''}"></i>`).join('')}</div>
     <div>${ult ? '' : '<button class="tour-saltar" onclick="cerrarTour()">Saltar</button>'}
     ${GUIA.i ? '<button class="btn btn-soft" onclick="pasoTour(-1)">Atrás</button>' : ''}
@@ -1596,7 +1715,7 @@ addEventListener('keydown', e => { if ($('tour').hidden) return; if (e.key === '
 function alternarGuia() {
   const on = !guiaActiva();
   store.set(guiaClave(), on ? 'si' : 'no'); pintarGuiaBtn();
-  if (on) { GUIA.vistoForm = false; toast('🧭 Guía activada'); iniciarTour('inicio'); }
+  if (on) { GUIA.vistoForm = false; toast('Guía activada'); iniciarTour('inicio'); }
   else { cerrarTour(); toast('Guía desactivada'); }
 }
 function responderGuia(si) {
@@ -1694,6 +1813,41 @@ const VACIOS = {
   sinFoto: ['¡Todos tienen foto!', 'No hay gafetes sin foto.'],
   incompletos: ['Todos los registros están completos', 'No hay socios con datos faltantes.']
 };
+/* ---- Estado vacío: bienvenida con pasos y botón para empezar ---- */
+function vacioInicial(titulo, texto) {
+  const paso = (n, t, d, ico) => `<li class="vpaso"><span class="vico" aria-hidden="true">${ico}</span><div><small>Paso ${n}</small><b>${t}</b><p>${d}</p></div></li>`;
+  const I = {
+    ine: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>',
+    datos: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+    ok: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  };
+  return `<section class="vacio">
+    <div class="vacio-hero">
+      <svg class="vacio-ilus" viewBox="0 0 240 150" aria-hidden="true">
+        <g transform="rotate(-8 70 80)"><rect x="22" y="22" width="96" height="120" rx="14" fill="#fbe3ec"/><rect x="22" y="22" width="96" height="30" rx="14" fill="#f6c3d6"/></g>
+        <g transform="rotate(8 170 80)"><rect x="122" y="22" width="96" height="120" rx="14" fill="#fbe3ec"/><rect x="122" y="22" width="96" height="30" rx="14" fill="#f6c3d6"/></g>
+        <rect x="70" y="10" width="100" height="130" rx="16" fill="#fff" stroke="#f0d3de" stroke-width="2"/>
+        <rect x="70" y="10" width="100" height="36" rx="16" fill="#e0457b"/><rect x="70" y="30" width="100" height="16" fill="#e0457b"/>
+        <rect x="108" y="17" width="24" height="6" rx="3" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+        <circle cx="120" cy="58" r="17" fill="#fdeef3" stroke="#fff" stroke-width="4"/>
+        <circle cx="120" cy="54" r="6" fill="#f6a5c0"/><path d="M109 68c2-6 6-8 11-8s9 2 11 8" fill="#f6a5c0"/>
+        <rect x="92" y="88" width="56" height="8" rx="4" fill="#f3d9e3"/><rect x="100" y="102" width="40" height="12" rx="6" fill="none" stroke="#f0bcd0" stroke-width="2"/>
+        <circle cx="196" cy="24" r="13" fill="#e0457b"/><path d="M196 18v12M190 24h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <h3>${esc(titulo)}</h3>
+      <p>${esc(texto)}</p>
+      <div class="vacio-acc">
+        <button class="btn btn-main" onclick="openForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Registrar socio</button>
+        <button class="btn btn-soft" onclick="iniciarTour('inicio')">Ver cómo funciona</button>
+      </div>
+    </div>
+    <ol class="vacio-pasos">
+      ${paso(1, 'Escanea la INE', 'Frente y reverso con la cámara del teléfono.', I.ine)}
+      ${paso(2, 'Revisa los datos', 'Nombre, CURP y nacimiento se llenan solos.', I.datos)}
+      ${paso(3, 'Guarda', 'El gafete del socio aparece aquí al instante.', I.ok)}
+    </ol>
+  </section>`;
+}
 function setFiltro(f) { filtro = f; render(); }
 
 // Convierte un renglón de la lista ligera en objeto
@@ -1791,17 +1945,15 @@ function render() {
 
   const cabecera = tengo('consulta') ? '' : `<div class="mis-capturas">Mis capturas recientes<small>Aquí ves los socios que registraste en las últimas ${HORAS_CORR} horas y puedes corregirlos.</small></div>`;
   if (!tengo('consulta') && !items.length) {
-    $('list').innerHTML = cabecera + `<div class="empty"><h3>Aún no has capturado socios</h3><p>Toca <b>Nuevo socio</b> para registrar el primero.</p></div>`;
+    $('list').innerHTML = cabecera + vacioInicial('Aún no has capturado socios', 'Lo que registres en las últimas ' + HORAS_CORR + ' horas aparecerá aquí para que puedas corregirlo.');
     return;
   }
   if (!items.length) {
     $('list').innerHTML = q
-      ? `<div class="empty"><h3>Nadie por aquí</h3><p>No hay socios que coincidan con “${esc($('q').value)}”.</p></div>`
+      ? `<div class="empty empty-card"><span class="empty-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Nadie por aquí</h3><p>No hay socios que coincidan con “${esc($('q').value)}”.</p></div>`
       : filtro !== 'todos' && socios.length
-      ? `<div class="empty"><h3>${VACIOS[filtro][0]}</h3><p>${VACIOS[filtro][1]}</p><br><button class="btn btn-soft" onclick="setFiltro('todos')">Ver todos</button></div>`
-      : `<div class="empty">
-          <svg width="120" height="80" viewBox="0 0 120 80" fill="none"><rect x="20" y="10" width="80" height="60" rx="12" fill="#fdeef3" stroke="#f6a5c0" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="34" r="10" fill="#f6a5c0"/><rect x="42" y="50" width="36" height="6" rx="3" fill="#f6a5c0"/></svg>
-          <h3>Aún no hay socios</h3><p>Agrega el primero con el botón <b>+</b></p></div>`;
+      ? `<div class="empty empty-card"><span class="empty-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>${VACIOS[filtro][0]}</h3><p>${VACIOS[filtro][1]}</p><button class="btn btn-soft" onclick="setFiltro('todos')">Ver todos</button></div>`
+      : vacioInicial('Empecemos tu padrón', 'Registra al primer socio del sindicato. Toma menos de un minuto.');
     return;
   }
 

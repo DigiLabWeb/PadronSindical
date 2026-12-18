@@ -1,7 +1,7 @@
 /* Padrón Sindical — service worker
    Permite instalar la app y abrirla rápido. Los datos de socios SIEMPRE
    se piden en línea a Google (nunca se guardan aquí). */
-const VERSION = 'padron-sindical-v2';
+const VERSION = 'padron-sindical-v4';
 const BASICOS = ['./', './index.html', './logo.png', './logo-marca.png', './favicon.ico', './favicon-32.png',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './manifest.webmanifest'];
 

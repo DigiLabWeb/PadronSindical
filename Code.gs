@@ -1,5 +1,5 @@
 /**
- * REGISTRO DE SOCIOS — Backend (Google Apps Script)
+ * PADRÓN SINDICAL — Backend (Google Apps Script)
  * Sindicato de Taxistas Lázaro Cárdenas del Río
  *
  * Instalación (ver README):
@@ -71,7 +71,7 @@ function migrate_(sh, old) {
   if (sh.getMaxColumns() < HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADERS.length - sh.getMaxColumns());
   sh.getRange(1, 1, sh.getMaxRows(), HEADERS.length).setNumberFormat('@');
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
-    .setFontWeight('bold').setBackground('#0bbfc4').setFontColor('#ffffff');
+    .setFontWeight('bold').setBackground('#e0457b').setFontColor('#ffffff');
   sh.setFrozenRows(1);
   if (rows.length) sh.getRange(2, 1, rows.length, HEADERS.length).setValues(rows);
   migrarTelefono_(sh);
