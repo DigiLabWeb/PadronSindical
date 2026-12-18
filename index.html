@@ -992,6 +992,37 @@
   @media (max-width:760px){ .vacio-pasos{grid-template-columns:1fr} .vacio-acc .btn{width:100%} .vacio-hero{padding:var(--e5,24px) var(--e4,16px)} .vacio-ilus{width:190px} }
   @media (prefers-reduced-motion:reduce){ .vacio-ilus,.vpaso{animation:none} }
 </style>
+<style>
+  /* ================= Invitaciones personalizadas ================= */
+  .opc{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .inp-area{align-items:stretch;min-height:auto;padding:0}
+  .inp-area textarea{width:100%;border:0;outline:0;resize:vertical;min-height:64px;padding:12px 14px;font:inherit;font-weight:600;color:var(--ink);background:transparent;border-radius:var(--r2,14px)}
+  .inv-crear{width:100%;margin-top:var(--e2,8px)}
+  .inv-box{background:var(--foam);border-radius:var(--r3,20px);padding:var(--e4,16px);margin:var(--e4,16px) 0}
+  .inv-prev-t{display:block;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--turq-deep);margin-bottom:var(--e2,8px)}
+  .inv-tarjeta{background:#fff;border:1px solid var(--linea,#eedbe3);border-radius:var(--r2,14px);box-shadow:var(--s1);padding:var(--e4,16px);margin-bottom:var(--e3,12px)}
+  .it-cab{display:flex;align-items:center;gap:var(--e3,12px);margin-bottom:var(--e3,12px)}
+  .it-cab img{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--linea,#eedbe3)}
+  .it-cab small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--turq)}
+  .it-cab b{font-size:1.15rem;color:var(--ink)}
+  .it-txt{margin:0 0 var(--e3,12px);color:#4a2f3b;font-weight:600;line-height:1.5}
+  .it-rol{display:inline-block;background:var(--foam);color:var(--turq-deep);font-weight:800;border-radius:8px;padding:1px 8px}
+  .it-puede{list-style:none;margin:0 0 var(--e3,12px);padding:0;display:flex;flex-direction:column;gap:6px}
+  .it-puede li{display:flex;gap:var(--e2,8px);align-items:flex-start;font-size:.88rem;font-weight:600;color:#4a2f3b;line-height:1.4}
+  .it-puede svg{color:var(--turq);flex:none;margin-top:2px}
+  .it-msg{margin:0 0 var(--e3,12px);padding:var(--e3,12px) var(--e4,16px);border-left:3px solid var(--turq);background:#fff8fb;border-radius:0 var(--r1,10px) var(--r1,10px) 0;font-weight:600;color:var(--ink);font-style:italic;line-height:1.45}
+  .it-msg cite{display:block;margin-top:4px;font-style:normal;font-size:.8rem;color:var(--muted)}
+  .it-vence{margin:0;font-size:.78rem;font-weight:700;color:var(--muted)}
+  .inv-box input{border:1px solid var(--linea,#eedbe3);border-radius:var(--r1,10px);height:40px}
+  .inv-acc{display:grid!important;grid-template-columns:1fr 1fr;gap:var(--e2,8px)!important}
+  .inv-acc .btn{gap:var(--e2,8px);height:44px;font-size:.88rem;padding:0 var(--e3,12px)}
+  .inv-acc .btn-main{grid-column:1 / -1}
+  .crow .acts button svg{display:block}
+  #regRol.rr-pers{text-align:left;background:#fff;border:1px solid var(--linea,#eedbe3);box-shadow:var(--s1);border-radius:var(--r2,14px);padding:var(--e4,16px);display:flex;flex-direction:column;gap:var(--e2,8px);font-weight:600;color:#4a2f3b;line-height:1.5}
+  #regRol .rr-hola{font-size:1.25rem;color:var(--ink);font-weight:900}
+  #regRol .it-puede,#regRol .it-msg{margin:0}
+  #regRol .rr-paso{color:var(--turq-deep);font-weight:800}
+</style>
 
 </head>
 <body>
@@ -1259,13 +1290,17 @@
       <div class="adm-head"><b>Invitar a alguien</b></div>
       <p class="hint">Se crea un link de <b>un solo uso</b> que vence en <b><span id="invHoras">24</span> horas</b>. La persona lo abre, elige su usuario y contraseña, y entra con el rol que elijas.</p>
       <div class="row2 keep">
+        <div class="lf"><label for="invNombre">Nombre de la persona</label><div class="inp"><input id="invNombre" maxlength="40" placeholder="Ej. Juan Pérez" autocomplete="off"></div></div>
         <div class="lf"><label for="invRol">Rol</label><div class="inp"><select id="invRol"></select></div></div>
-        <div class="lf"><label>&nbsp;</label><button class="btn btn-turq" id="invBtn" type="button" onclick="crearInvitacion()">Crear invitación</button></div>
       </div>
+      <div class="lf"><label for="invMsg">Mensaje personal <span class="opc">(opcional)</span></label><div class="inp inp-area"><textarea id="invMsg" maxlength="240" rows="2" placeholder="Ej. Te sumo para que nos ayudes con el registro de la base norte."></textarea></div></div>
+      <button class="btn btn-turq inv-crear" id="invBtn" type="button" onclick="crearInvitacion()">Crear invitación</button>
       <div class="inv-box" id="invRes" hidden>
-        <b id="invResT">Invitación lista</b>
-        <input id="invLink" readonly onclick="this.select()">
-        <div class="row"><button class="btn btn-soft" type="button" onclick="copiarInvitacion()">📋 Copiar link</button><button class="btn btn-main" type="button" onclick="whatsInvitacion()">💬 Enviar por WhatsApp</button></div>
+        <small class="inv-prev-t">Así la recibirá</small>
+        <div class="inv-tarjeta" id="invTarjeta"></div>
+        <b id="invResT" hidden>Invitación lista</b>
+        <input id="invLink" readonly onclick="this.select()" aria-label="Link de la invitación">
+        <div class="row inv-acc"><button class="btn btn-main" type="button" onclick="whatsInvitacion()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg>Enviar por WhatsApp</button><button class="btn btn-soft" type="button" onclick="copiarMensaje()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copiar texto</button><button class="btn btn-soft" type="button" onclick="copiarInvitacion()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>Solo el link</button></div>
       </div>
       <div id="invList"></div>
 
@@ -1579,6 +1614,13 @@ function valorExtra(c, v) {
 // El servidor revisa los permisos en cada acción; aquí solo se esconde lo que cada rol no puede usar
 const ROLES = ['capturista', 'consulta', 'supervisor', 'admin', 'propietario'];
 const NOMBRE_ROL = { capturista: 'Capturista', consulta: 'Consulta', supervisor: 'Supervisor', admin: 'Administrador', propietario: 'Propietario' };
+const PUEDE_ROL = {
+  capturista: ['Registrar socios nuevos escaneando su INE', 'Corregir sus capturas durante 24 horas'],
+  consulta: ['Consultar y buscar en todo el padrón', 'Ver la ficha de cada socio'],
+  supervisor: ['Editar la información de cualquier socio', 'Revisar y verificar las INE'],
+  admin: ['Todo lo de un supervisor', 'Invitar a personas y asignar sus roles'],
+  propietario: ['Control total del sistema']
+};
 const DESC_ROL = {
   capturista: 'da de alta socios; ve y corrige solo lo que capturó en las últimas 24 h',
   consulta: 'además ve todo el padrón (sin INE)',
@@ -3182,10 +3224,10 @@ function renderInvitaciones() {
   const l = EQUIPO.invitaciones || [];
   $('invList').innerHTML = l.length ? '<p class="hint"><b>Invitaciones pendientes</b> (aún no usadas)</p>' + l.map(x => `
     <div class="crow">
-      <div class="av">✉</div>
-      <div class="ci"><b>${esc(NOMBRE_ROL[x.rol] || x.rol)}</b><small>Creada por ${esc(x.creadoPor)} · vence ${esc(new Date(x.vence).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }))}</small></div>
+      <div class="av">${x.nombre ? esc(x.nombre.charAt(0).toUpperCase()) : '✉'}</div>
+      <div class="ci"><b>${x.nombre ? esc(x.nombre) + ' · ' : ''}${esc(NOMBRE_ROL[x.rol] || x.rol)}</b><small>Creada por ${esc(x.creadoPor)} · vence ${esc(new Date(x.vence).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }))}</small></div>
       <div class="acts">
-        <button onclick="copiar('${esc(linkInv(x.codigo))}')" aria-label="Copiar link">📋</button>
+        <button onclick="copiar('${esc(linkInv(x.codigo))}')" aria-label="Copiar link" title="Copiar link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg></button>
         <button class="del" onclick="dosToques(this,()=>cancelarInvitacion('${esc(x.codigo)}'),'✕')" aria-label="Cancelar invitación">✕</button>
       </div>
     </div>`).join('') : '';
@@ -3238,11 +3280,15 @@ async function crearInvitacion() {
   const rol = $('invRol').value, btn = $('invBtn');
   btn.disabled = true; btn.textContent = 'Creando…';
   try {
-    const r = await api.post('invitar', { rol });
-    ultimaInv = { link: linkInv(r.codigo), rol: r.rol, vence: r.vence };
+    const nombre = $('invNombre').value.trim(), mensaje = $('invMsg').value.trim();
+    const r = await api.post('invitar', { rol, nombre, mensaje });
+    ultimaInv = { link: linkInv(r.codigo), rol: r.rol, vence: r.vence, nombre: r.nombre !== undefined ? r.nombre : nombre, mensaje: r.mensaje !== undefined ? r.mensaje : mensaje };
     $('invLink').value = ultimaInv.link;
-    $('invResT').textContent = `Invitación como ${NOMBRE_ROL[r.rol]} · vence ${new Date(r.vence).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' })}`;
+    $('invResT').textContent = `Invitación como ${NOMBRE_ROL[r.rol]} · vence ${fechaInv(r.vence)}`;
+    $('invTarjeta').innerHTML = tarjetaInvitacion(ultimaInv, quienInvita());
     $('invRes').hidden = false;
+    $('invNombre').value = ''; $('invMsg').value = '';
+    $('invRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     cargarEquipo();
   } catch (err) { errAdmin(err); }
   finally { btn.disabled = false; btn.textContent = 'Crear invitación'; }
@@ -3252,10 +3298,35 @@ async function copiar(txt) {
   catch { $('invLink').value = txt; $('invRes').hidden = false; $('invLink').select(); toast('Selecciona el link y cópialo'); }
 }
 const copiarInvitacion = () => ultimaInv && copiar(ultimaInv.link);
+const fechaInv = v => new Date(v).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+const quienInvita = () => { const u = session.user || ''; return u.charAt(0).toUpperCase() + u.slice(1); };
+const primerNombre = n => String(n || '').trim().split(/\s+/)[0] || '';
+// Vista previa de la invitación, tal como la verá la persona al abrir el link
+function tarjetaInvitacion(inv, quien) {
+  const puede = (PUEDE_ROL[inv.rol] || []).map(x => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${esc(x)}</li>`).join('');
+  return `<div class="it-cab"><img src="logo.png" alt=""><div><small>Padrón Sindical</small><b>${inv.nombre ? '¡Hola, ' + esc(primerNombre(inv.nombre)) + '!' : '¡Te invitaron!'}</b></div></div>
+    <p class="it-txt"><b>${esc(quien)}</b> te invita a unirte al equipo como <span class="it-rol">${esc(NOMBRE_ROL[inv.rol] || inv.rol)}</span></p>
+    ${puede ? `<ul class="it-puede">${puede}</ul>` : ''}
+    ${inv.mensaje ? `<blockquote class="it-msg">“${esc(inv.mensaje)}”<cite>— ${esc(quien)}</cite></blockquote>` : ''}
+    <p class="it-vence">Link personal de un solo uso · vence el ${esc(fechaInv(inv.vence))}</p>`;
+}
+function textoInvitacion() {
+  const i = ultimaInv, quien = quienInvita();
+  const puede = (PUEDE_ROL[i.rol] || []).map(x => '• ' + x).join('\n');
+  return (i.nombre ? `Hola ${primerNombre(i.nombre)},\n\n` : 'Hola,\n\n') +
+    `${quien} te invita a unirte al equipo del *Padrón Sindical* del Sindicato de Taxistas Lázaro Cárdenas del Río como *${NOMBRE_ROL[i.rol]}*.\n\n` +
+    (puede ? `Podrás:\n${puede}\n\n` : '') +
+    (i.mensaje ? `“${i.mensaje}”\n\n` : '') +
+    `Crea tu usuario y contraseña en este link. Es personal, sirve una sola vez y vence el ${fechaInv(i.vence)}:\n${i.link}`;
+}
+async function copiarMensaje() {
+  if (!ultimaInv) return;
+  try { await navigator.clipboard.writeText(textoInvitacion()); toast('✓ Mensaje copiado'); }
+  catch { copiar(ultimaInv.link); }
+}
 function whatsInvitacion() {
   if (!ultimaInv) return;
-  const txt = `Te invito al Padrón Sindical del Sindicato de Taxistas Lázaro Cárdenas del Río como ${NOMBRE_ROL[ultimaInv.rol]}. Abre este link para crear tu acceso (sirve una sola vez y vence en ${$('invHoras').textContent} horas): ${ultimaInv.link}`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  window.open('https://wa.me/?text=' + encodeURIComponent(textoInvitacion()), '_blank', 'noopener');
 }
 
 /* ---------- Registro con invitación (?inv=…) ---------- */
@@ -3275,7 +3346,17 @@ async function prepararRegistro() {
   $('regRol').textContent = 'Revisando tu invitación…';
   try {
     const r = await api.post('verInvitacion', { codigo: invCodigo });
-    $('regRol').innerHTML = `Te invitaron como <b>${esc(NOMBRE_ROL[r.rol] || r.rol)}</b>. Crea tu usuario y contraseña.`;
+    const quien = r.invitadoPor ? r.invitadoPor.charAt(0).toUpperCase() + r.invitadoPor.slice(1) : 'El equipo';
+    $('regRol').classList.add('rr-pers');
+    $('regRol').innerHTML = `<b class="rr-hola">${r.nombre ? '¡Hola, ' + esc(primerNombre(r.nombre)) + '!' : '¡Bienvenido!'}</b>
+      <span><b>${esc(quien)}</b> te invitó a unirte al equipo como <span class="it-rol">${esc(NOMBRE_ROL[r.rol] || r.rol)}</span></span>
+      ${(PUEDE_ROL[r.rol] || []).length ? `<ul class="it-puede">${PUEDE_ROL[r.rol].map(x => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${r.mensaje ? `<blockquote class="it-msg">“${esc(r.mensaje)}”<cite>— ${esc(quien)}</cite></blockquote>` : ''}
+      <small class="rr-paso">Elige tu usuario y una contraseña para entrar.</small>`;
+    if (r.nombre && !$('lu').value) {
+      const sug = r.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().split(/\s+/).slice(0, 2).join('.').slice(0, 20);
+      if (/^[a-z0-9._-]{3,20}$/.test(sug)) $('lu').value = sug;
+    }
     $('loginBtn').disabled = false;
   } catch (err) {
     $('regRol').textContent = err.message;

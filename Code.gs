@@ -442,23 +442,25 @@ function invitaciones_() {
   return inv;
 }
 function saveInv_(inv) { PropertiesService.getScriptProperties().setProperty('INVITACIONES', JSON.stringify(inv)); }
-function invitar_(who, rol) {
+function invitar_(who, rol, nombre, mensaje) {
   puede_(who, 'admin');
+  nombre = clean_(nombre).replace(/[<>"`]/g, '').replace(/\s+/g, ' ').slice(0, 40);
+  mensaje = clean_(mensaje).replace(/[<>`]/g, '').slice(0, 240);
   if (rolesAsignables_(who).indexOf(rol) < 0) throw new Error('No puedes invitar con ese rol.');
   const inv = invitaciones_();
   if (Object.keys(inv).length >= 30) throw new Error('Hay demasiadas invitaciones pendientes. Cancela alguna primero.');
   const codigo = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
   const vence = new Date(Date.now() + HORAS_INVITACION * 3600 * 1000).toISOString();
-  inv[codigo] = { rol: rol, creadoPor: who.user, creado: new Date().toISOString(), vence: vence };
+  inv[codigo] = { rol: rol, creadoPor: who.user, creado: new Date().toISOString(), vence: vence, nombre: nombre, mensaje: mensaje };
   saveInv_(inv);
-  log_(who.user, 'Invitación', 'creada como ' + NOMBRE_ROL[rol]);
-  return { codigo: codigo, rol: rol, vence: vence };
+  log_(who.user, 'Invitación', 'creada como ' + NOMBRE_ROL[rol] + (nombre ? ' para ' + nombre : ''));
+  return { codigo: codigo, rol: rol, vence: vence, nombre: nombre, mensaje: mensaje };
 }
 function listaInvitaciones_(who) {
   puede_(who, 'admin');
   const inv = invitaciones_(), roles = rolesAsignables_(who);
   return Object.keys(inv).filter(k => roles.indexOf(inv[k].rol) >= 0)
-    .map(k => ({ codigo: k, rol: inv[k].rol, creadoPor: inv[k].creadoPor, vence: inv[k].vence }))
+    .map(k => ({ codigo: k, rol: inv[k].rol, creadoPor: inv[k].creadoPor, vence: inv[k].vence, nombre: inv[k].nombre || '' }))
     .sort((a, b) => a.vence < b.vence ? 1 : -1);
 }
 function cancelarInvitacion_(who, codigo) {
@@ -466,10 +468,10 @@ function cancelarInvitacion_(who, codigo) {
   const inv = invitaciones_(), c = clean_(codigo);
   if (!inv[c]) throw new Error('Esa invitación ya no existe.');
   if (rolesAsignables_(who).indexOf(inv[c].rol) < 0) throw new Error('No tienes permiso para cancelar esa invitación.');
-  const rol = inv[c].rol;
+  const rol = inv[c].rol, para = inv[c].nombre || '';
   delete inv[c];
   saveInv_(inv);
-  log_(who.user, 'Invitación', 'cancelada (' + NOMBRE_ROL[rol] + ')');
+  log_(who.user, 'Invitación', 'cancelada (' + NOMBRE_ROL[rol] + (para ? ', ' + para : '') + ')');
 }
 function verInvitacion_(codigo) {
   const c = clean_(codigo);
@@ -712,7 +714,7 @@ function doPost(e) {
     body = JSON.parse(e.postData.contents || '{}');
     // ----- Acciones sin sesión -----
     if (body.action === 'login') return json_({ ok: true, ...login_(body.user, body.pass) });
-    if (body.action === 'verInvitacion') { const inv = verInvitacion_(body.codigo); return json_({ ok: true, rol: inv.rol, vence: inv.vence }); }
+    if (body.action === 'verInvitacion') { const inv = verInvitacion_(body.codigo); return json_({ ok: true, rol: inv.rol, vence: inv.vence, nombre: inv.nombre || '', mensaje: inv.mensaje || '', invitadoPor: inv.creadoPor || '' }); }
     if (body.action === 'registrar') return conBloqueo_(() => json_({ ok: true, ...registrar_(body.codigo, body.user, body.pass) }));
 
     body.who = auth_(body.token, body.action === 'cambiarClave');
@@ -784,7 +786,7 @@ function doPost(e) {
 
     switch (body.action) {
       // ----- Equipo -----
-      case 'invitar': { const r = invitar_(who, body.rol); return json_({ ok: true, ...r }); }
+      case 'invitar': { const r = invitar_(who, body.rol, body.nombre, body.mensaje); return json_({ ok: true, ...r }); }
       case 'cancelarInvitacion': { cancelarInvitacion_(who, body.codigo); return equipo(); }
       case 'cambiarRol': { cambiarRol_(who, body.user, body.rol); return equipo(); }
       case 'activar': { activar_(who, body.user, body.activo); return equipo(); }
